@@ -1,0 +1,33 @@
+{
+  "name": "skillswap",
+  "version": "1.0.0",
+  "description": "Swapskil - Ko'nikmalar almashinuv platformasi",
+  "scripts": {
+    "dev": "python3 start.py",
+    "start": "cd frontend && npm start",
+    "build": "cd frontend && npm install && npm run build",
+    "postinstall": "cd frontend && npm install && npm run build",
+    "start:bash": "bash start.sh",
+    "start:windows": "start.bat",
+    "install:all": "cd frontend && npm install && cd ../backend && pip install -r requirements.txt",
+    "setup": "npm run install:all",
+    "frontend": "cd frontend && npm run dev",
+    "backend": "cd backend && source venv/bin/activate && python manage.py runserver",
+    "migrate": "cd backend && source venv/bin/activate && python manage.py migrate",
+    "test": "cd backend && source venv/bin/activate && python manage.py test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/skillswap.git"
+  },
+  "keywords": [
+    "skillswap",
+    "education",
+    "django",
+    "nextjs",
+    "react"
+  ],
+  "author": "Swapskil Team",
+  "license": "MIT"
+}
+

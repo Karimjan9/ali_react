@@ -1,0 +1,2 @@
+"""Gamification app for SkillSwap."""
+

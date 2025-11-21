@@ -1,0 +1,65 @@
+services:
+  # Backend Django Service
+  - type: web
+    name: swapskil-backend
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: |
+      cd backend
+      pip install -r requirements-simple.txt
+      python manage.py migrate --noinput
+      python manage.py collectstatic --noinput
+    startCommand: cd backend && gunicorn skillswap.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: False
+      - key: ALLOWED_HOSTS
+        value: swapskil-backend.onrender.com,.onrender.com
+      - key: DATABASE_URL
+        fromDatabase:
+          name: swapskil-db
+          property: connectionString
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://swapskil-frontend.onrender.com
+      - key: STATIC_ROOT
+        value: /opt/render/project/src/backend/staticfiles
+      - key: MEDIA_ROOT
+        value: /opt/render/project/src/backend/media
+
+  # Frontend Next.js Service
+  - type: web
+    name: swapskil-frontend
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: |
+      cd frontend
+      npm install
+      npm run build
+    startCommand: cd frontend && npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20.18.0
+      - key: NEXT_PUBLIC_API_URL
+        fromService:
+          name: swapskil-backend
+          type: web
+          property: host
+          format: https://{{host}}/api
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+
+databases:
+  # PostgreSQL Database
+  - name: swapskil-db
+    plan: free
+    region: oregon
+    databaseName: swapskil
+    user: swapskil_user
